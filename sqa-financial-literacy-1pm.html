@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e3a5f">
+    <title>Financial Literacy Vocabulary | SQA Education</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sqa-navy: #1e3a5f;
+            --sqa-navy-light: #2d5a8a;
+            --sqa-gold: #c9a227;
+            --sqa-gold-light: #e3c766;
+            --sqa-cream: #faf8f5;
+            --sqa-white: #ffffff;
+            --success: #22c55e;
+            --success-bg: #dcfce7;
+            --error: #ef4444;
+            --error-bg: #fee2e2;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 15px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--sqa-cream);
+            color: var(--sqa-navy);
+            line-height: 1.6;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--sqa-navy) 0%, var(--sqa-navy-light) 100%);
+            color: var(--sqa-white);
+            padding: 1.5rem 1rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: var(--sqa-cream);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+
+        .logo-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--sqa-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: block;
+            margin-top: -2px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .session-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(201, 162, 39, 0.2);
+            border: 1px solid var(--sqa-gold);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.75rem;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0.5rem 1rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: var(--sqa-white);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--gray-light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--sqa-navy) 0%, var(--sqa-gold) 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        /* Activity Sections */
+        .activity {
+            background: var(--sqa-white);
+            border-radius: 1.25rem;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-md);
+            display: none;
+            animation: slideUp 0.4s ease;
+        }
+
+        .activity.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .activity-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .activity-number {
+            width: 38px;
+            height: 38px;
+            background: var(--sqa-navy);
+            color: var(--sqa-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .activity-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .activity-instructions {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8eef5 100%);
+            padding: 0.85rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.25rem;
+            border-left: 3px solid var(--sqa-navy);
+            font-size: 0.9rem;
+        }
+
+        .activity-instructions strong {
+            color: var(--sqa-navy);
+        }
+
+        /* Matching Activity */
+        .match-card {
+            background: #f8fafc;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .match-card.correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+        }
+
+        .match-card.incorrect {
+            border-color: var(--error);
+            background: var(--error-bg);
+        }
+
+        .match-term {
+            background: var(--sqa-navy);
+            color: var(--sqa-white);
+            padding: 0.6rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+            display: inline-block;
+        }
+
+        .match-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--gray-light);
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-family: 'Nunito', sans-serif;
+            background: var(--sqa-white);
+            color: var(--sqa-navy);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231e3a5f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6,9 12,15 18,9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1rem;
+            padding-right: 2.5rem;
+        }
+
+        .match-select:focus {
+            outline: none;
+            border-color: var(--sqa-navy);
+        }
+
+        /* Fill in the Blanks */
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.85rem;
+            background: linear-gradient(135deg, #fef9e7 0%, #fdf3d0 100%);
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--sqa-gold-light);
+        }
+
+        .word-bank-title {
+            width: 100%;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--sqa-navy);
+            margin-bottom: 0.3rem;
+        }
+
+        .word-chip {
+            background: var(--sqa-white);
+            padding: 0.4rem 0.85rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-light);
+        }
+
+        .fill-item {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 0.75rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .fill-item.correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+        }
+
+        .fill-item.incorrect {
+            border-color: var(--error);
+            background: var(--error-bg);
+        }
+
+        .fill-sentence {
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .blank-input {
+            display: inline-block;
+            min-width: 130px;
+            padding: 0.4rem 0.75rem;
+            border: 2px dashed var(--sqa-navy);
+            border-radius: 0.4rem;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.9rem;
+            background: var(--sqa-white);
+            color: var(--sqa-navy);
+            text-align: center;
+        }
+
+        .blank-input:focus {
+            outline: none;
+            border-style: solid;
+            background: #f0f4f8;
+        }
+
+        .blank-input::placeholder {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        /* True/False */
+        .tf-item {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 0.75rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tf-statement {
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+        }
+
+        .tf-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .tf-btn {
+            padding: 0.75rem;
+            border: 2px solid var(--gray-light);
+            border-radius: 0.5rem;
+            background: var(--sqa-white);
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--sqa-navy);
+        }
+
+        .tf-btn:active {
+            transform: scale(0.98);
+        }
+
+        .tf-btn.selected {
+            border-color: var(--sqa-navy);
+            background: var(--sqa-navy);
+            color: var(--sqa-white);
+        }
+
+        .tf-btn.correct {
+            border-color: var(--success);
+            background: var(--success);
+            color: var(--sqa-white);
+        }
+
+        .tf-btn.incorrect {
+            border-color: var(--error);
+            background: var(--error);
+            color: var(--sqa-white);
+        }
+
+        /* Credit Score Scale */
+        .score-scale {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin: 1rem 0;
+        }
+
+        .score-item {
+            display: flex;
+            align-items: center;
+            padding: 0.65rem 0.85rem;
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            gap: 0.5rem;
+        }
+
+        .score-range {
+            min-width: 75px;
+            font-weight: 800;
+        }
+
+        .score-emoji {
+            font-size: 1.1rem;
+        }
+
+        .score-poor { background: linear-gradient(90deg, #fecaca 0%, #fca5a5 100%); }
+        .score-fair { background: linear-gradient(90deg, #fed7aa 0%, #fdba74 100%); }
+        .score-good { background: linear-gradient(90deg, #fef08a 0%, #fde047 100%); }
+        .score-vgood { background: linear-gradient(90deg, #bbf7d0 0%, #86efac 100%); }
+        .score-excellent { background: linear-gradient(90deg, #6ee7b7 0%, #34d399 100%); }
+
+        .quiz-container {
+            background: #f0f4f8;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .quiz-question {
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .quiz-btn {
+            padding: 0.65rem;
+            border: 2px solid var(--gray-light);
+            border-radius: 0.5rem;
+            background: var(--sqa-white);
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-btn:active {
+            transform: scale(0.98);
+        }
+
+        .quiz-btn.selected {
+            border-color: var(--sqa-navy);
+            background: var(--sqa-navy);
+            color: var(--sqa-white);
+        }
+
+        .quiz-btn.correct {
+            border-color: var(--success);
+            background: var(--success);
+            color: var(--sqa-white);
+        }
+
+        .quiz-btn.incorrect {
+            border-color: var(--error);
+            background: var(--error);
+            color: var(--sqa-white);
+        }
+
+        /* Vocabulary Cards */
+        .vocab-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .vocab-card {
+            background: #f8fafc;
+            border-radius: 0.75rem;
+            padding: 0.85rem;
+            border-left: 4px solid var(--sqa-gold);
+            transition: all 0.3s ease;
+        }
+
+        .vocab-word {
+            font-weight: 800;
+            color: var(--sqa-navy);
+            font-size: 1.05rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .vocab-meaning {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .vocab-example {
+            font-style: italic;
+            color: var(--sqa-navy);
+            font-size: 0.85rem;
+            background: var(--sqa-white);
+            padding: 0.5rem 0.65rem;
+            border-radius: 0.4rem;
+            border: 1px solid var(--gray-light);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.85rem 1.5rem;
+            border: none;
+            border-radius: 0.6rem;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: 48px;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--sqa-navy);
+            color: var(--sqa-white);
+            box-shadow: 0 4px 12px rgba(30, 58, 95, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--sqa-navy-light);
+        }
+
+        .btn-secondary {
+            background: var(--sqa-white);
+            color: var(--sqa-navy);
+            border: 2px solid var(--sqa-navy);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--sqa-gold) 0%, var(--sqa-gold-light) 100%);
+            color: var(--sqa-navy);
+            box-shadow: 0 4px 12px rgba(201, 162, 39, 0.3);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            margin-top: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Results */
+        .results {
+            text-align: center;
+            padding: 1.5rem 1rem;
+        }
+
+        .results-icon {
+            font-size: 4rem;
+            margin-bottom: 0.75rem;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .results-score {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--sqa-navy);
+            margin-bottom: 0.25rem;
+        }
+
+        .results-label {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: 0.75rem;
+        }
+
+        .results-message {
+            font-size: 1.05rem;
+            color: var(--sqa-navy);
+            font-weight: 600;
+            padding: 1rem;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8eef5 100%);
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .results-cta {
+            background: linear-gradient(135deg, var(--sqa-gold) 0%, var(--sqa-gold-light) 100%);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .results-cta h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--sqa-navy);
+            margin-bottom: 0.25rem;
+        }
+
+        .results-cta p {
+            color: var(--sqa-navy);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-logo-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--sqa-navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .footer-logo-text {
+            font-weight: 700;
+            color: var(--sqa-navy);
+        }
+
+        /* Feedback messages */
+        .feedback {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.success {
+            background: var(--success-bg);
+            color: #166534;
+            border: 1px solid var(--success);
+        }
+
+        .feedback.error {
+            background: var(--error-bg);
+            color: #991b1b;
+            border: 1px solid var(--error);
+        }
+
+        /* Touch-friendly enhancements */
+        @media (hover: none) and (pointer: coarse) {
+            .btn {
+                min-height: 52px;
+            }
+
+            .tf-btn, .quiz-btn {
+                min-height: 48px;
+            }
+
+            .match-select {
+                min-height: 48px;
+            }
+        }
+
+        /* Small phones */
+        @media (max-width: 360px) {
+            .header {
+                padding: 1.25rem 0.75rem 1.75rem;
+            }
+
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            .container {
+                padding: 0.5rem 0.75rem 2rem;
+            }
+
+            .activity {
+                padding: 1rem;
+            }
+
+            .btn {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-icon">🐚</div>
+            <div>
+                <span class="logo-text">SQA EDUCATION</span>
+                <span class="logo-tagline">Empowering Communities</span>
+            </div>
+        </div>
+        <h1>💰 Financial Literacy</h1>
+        <p class="subtitle">Vocabulary Pre-Activity</p>
+        <div class="session-info">
+            <span>📅</span>
+            <span>1 PM Session • January 29</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-header">
+                <span class="progress-title">📊 Your Progress</span>
+                <span class="progress-text" id="progress-text">0 of 5</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Activity 1: Matching -->
+        <section class="activity active" id="activity-1">
+            <div class="activity-header">
+                <div class="activity-number">1</div>
+                <h2 class="activity-title">Match the Words</h2>
+            </div>
+            <div class="activity-instructions">
+                📝 <strong>Instructions:</strong> Select the correct definition for each word.
+            </div>
+
+            <div class="match-card" data-answer="d">
+                <div class="match-term">Credit Score</div>
+                <select class="match-select">
+                    <option value="">Choose the definition...</option>
+                    <option value="a">Money you pay first when buying something expensive</option>
+                    <option value="b">A company that collects information about your money</option>
+                    <option value="c">Extra money you pay when using a credit card</option>
+                    <option value="d">A number (300-850) showing if you pay back money</option>
+                </select>
+            </div>
+
+            <div class="match-card" data-answer="a">
+                <div class="match-term">Down Payment</div>
+                <select class="match-select">
+                    <option value="">Choose the definition...</option>
+                    <option value="a">Money you pay first when buying something expensive</option>
+                    <option value="b">A company that collects information about your money</option>
+                    <option value="c">Extra money you pay when using a credit card</option>
+                    <option value="d">A number (300-850) showing if you pay back money</option>
+                </select>
+            </div>
+
+            <div class="match-card" data-answer="b">
+                <div class="match-term">Credit Bureau</div>
+                <select class="match-select">
+                    <option value="">Choose the definition...</option>
+                    <option value="a">Money you pay first when buying something expensive</option>
+                    <option value="b">A company that collects information about your money</option>
+                    <option value="c">Extra money you pay when using a credit card</option>
+                    <option value="d">A number (300-850) showing if you pay back money</option>
+                </select>
+            </div>
+
+            <div class="match-card" data-answer="c">
+                <div class="match-term">Credit Card Fee</div>
+                <select class="match-select">
+                    <option value="">Choose the definition...</option>
+                    <option value="a">Money you pay first when buying something expensive</option>
+                    <option value="b">A company that collects information about your money</option>
+                    <option value="c">Extra money you pay when using a credit card</option>
+                    <option value="d">A number (300-850) showing if you pay back money</option>
+                </select>
+            </div>
+
+            <div class="feedback" id="feedback-1"></div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary btn-full" onclick="checkActivity1()">Check My Answers ✓</button>
+            </div>
+        </section>
+
+        <!-- Activity 2: Fill in the Blanks -->
+        <section class="activity" id="activity-2">
+            <div class="activity-header">
+                <div class="activity-number">2</div>
+                <h2 class="activity-title">Fill in the Blanks</h2>
+            </div>
+            <div class="activity-instructions">
+                📝 <strong>Instructions:</strong> Type the correct word from the word bank.
+            </div>
+
+            <div class="word-bank">
+                <div class="word-bank-title">📦 Word Bank:</div>
+                <span class="word-chip">credit score</span>
+                <span class="word-chip">down payment</span>
+                <span class="word-chip">annual fee</span>
+                <span class="word-chip">deposit</span>
+            </div>
+
+            <div class="fill-item" data-answer="down payment">
+                <p class="fill-sentence">1. When you buy a house, you pay a <input type="text" class="blank-input" placeholder="type here"> first.</p>
+            </div>
+
+            <div class="fill-item" data-answer="credit score">
+                <p class="fill-sentence">2. Your <input type="text" class="blank-input" placeholder="type here"> is like a report card for money.</p>
+            </div>
+
+            <div class="fill-item" data-answer="annual fee">
+                <p class="fill-sentence">3. Some credit cards charge an <input type="text" class="blank-input" placeholder="type here"> of $95 every year.</p>
+            </div>
+
+            <div class="fill-item" data-answer="deposit">
+                <p class="fill-sentence">4. For a secured credit card, you give the bank a <input type="text" class="blank-input" placeholder="type here"> first.</p>
+            </div>
+
+            <div class="feedback" id="feedback-2"></div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showActivity(1)">← Back</button>
+                <button class="btn btn-primary" onclick="checkActivity2()">Check ✓</button>
+            </div>
+        </section>
+
+        <!-- Activity 3: True or False -->
+        <section class="activity" id="activity-3">
+            <div class="activity-header">
+                <div class="activity-number">3</div>
+                <h2 class="activity-title">True or False?</h2>
+            </div>
+            <div class="activity-instructions">
+                📝 <strong>Instructions:</strong> Tap TRUE or FALSE for each statement.
+            </div>
+
+            <div class="tf-item" data-answer="false">
+                <p class="tf-statement">1. A credit score of 300 is excellent.</p>
+                <div class="tf-buttons">
+                    <button class="tf-btn" onclick="selectTF(this, true)">TRUE</button>
+                    <button class="tf-btn" onclick="selectTF(this, false)">FALSE</button>
+                </div>
+            </div>
+
+            <div class="tf-item" data-answer="true">
+                <p class="tf-statement">2. FICO score and credit score mean the same thing.</p>
+                <div class="tf-buttons">
+                    <button class="tf-btn" onclick="selectTF(this, true)">TRUE</button>
+                    <button class="tf-btn" onclick="selectTF(this, false)">FALSE</button>
+                </div>
+            </div>
+
+            <div class="tf-item" data-answer="false">
+                <p class="tf-statement">3. A secured credit card does NOT need a deposit.</p>
+                <div class="tf-buttons">
+                    <button class="tf-btn" onclick="selectTF(this, true)">TRUE</button>
+                    <button class="tf-btn" onclick="selectTF(this, false)">FALSE</button>
+                </div>
+            </div>
+
+            <div class="tf-item" data-answer="true">
+                <p class="tf-statement">4. You can check your credit score FREE at AnnualCreditReport.com</p>
+                <div class="tf-buttons">
+                    <button class="tf-btn" onclick="selectTF(this, true)">TRUE</button>
+                    <button class="tf-btn" onclick="selectTF(this, false)">FALSE</button>
+                </div>
+            </div>
+
+            <div class="tf-item" data-answer="true">
+                <p class="tf-statement">5. Late payment fees are usually $25 to $40.</p>
+                <div class="tf-buttons">
+                    <button class="tf-btn" onclick="selectTF(this, true)">TRUE</button>
+                    <button class="tf-btn" onclick="selectTF(this, false)">FALSE</button>
+                </div>
+            </div>
+
+            <div class="feedback" id="feedback-3"></div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showActivity(2)">← Back</button>
+                <button class="btn btn-primary" onclick="checkActivity3()">Check ✓</button>
+            </div>
+        </section>
+
+        <!-- Activity 4: Credit Score Scale -->
+        <section class="activity" id="activity-4">
+            <div class="activity-header">
+                <div class="activity-number">4</div>
+                <h2 class="activity-title">Credit Score Scale</h2>
+            </div>
+            <div class="activity-instructions">
+                📚 <strong>Learn:</strong> Credit scores go from 300 (bad) to 850 (excellent).
+            </div>
+
+            <div class="score-scale">
+                <div class="score-item score-poor">
+                    <span class="score-range">300-579</span>
+                    <span class="score-emoji">❌</span>
+                    <span>Poor - Hard to get loans</span>
+                </div>
+                <div class="score-item score-fair">
+                    <span class="score-range">580-669</span>
+                    <span class="score-emoji">⚠️</span>
+                    <span>Fair - High interest rates</span>
+                </div>
+                <div class="score-item score-good">
+                    <span class="score-range">670-739</span>
+                    <span class="score-emoji">✅</span>
+                    <span>Good - Most loans OK</span>
+                </div>
+                <div class="score-item score-vgood">
+                    <span class="score-range">740-799</span>
+                    <span class="score-emoji">✅✅</span>
+                    <span>Very Good - Better rates</span>
+                </div>
+                <div class="score-item score-excellent">
+                    <span class="score-range">800-850</span>
+                    <span class="score-emoji">🌟</span>
+                    <span>Excellent - Best rates!</span>
+                </div>
+            </div>
+
+            <div class="quiz-container">
+                <p class="quiz-question">🤔 Maria has a credit score of 720. What is her rating?</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="selectQuiz(this, false)">Poor</button>
+                    <button class="quiz-btn" onclick="selectQuiz(this, false)">Fair</button>
+                    <button class="quiz-btn" onclick="selectQuiz(this, true)">Good</button>
+                    <button class="quiz-btn" onclick="selectQuiz(this, false)">Excellent</button>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showActivity(3)">← Back</button>
+                <button class="btn btn-primary" onclick="completeActivity4()">Continue →</button>
+            </div>
+        </section>
+
+        <!-- Activity 5: Vocabulary List -->
+        <section class="activity" id="activity-5">
+            <div class="activity-header">
+                <div class="activity-number">5</div>
+                <h2 class="activity-title">Key Vocabulary</h2>
+            </div>
+            <div class="activity-instructions">
+                📚 <strong>Study:</strong> Learn these words before the workshop!
+            </div>
+
+            <div class="vocab-grid">
+                <div class="vocab-card">
+                    <div class="vocab-word">Credit</div>
+                    <div class="vocab-meaning">Borrowing money to pay later</div>
+                    <div class="vocab-example">"I bought a phone on credit."</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-word">Loan</div>
+                    <div class="vocab-meaning">Money you borrow from a bank</div>
+                    <div class="vocab-example">"I got a loan to buy a car."</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-word">Interest</div>
+                    <div class="vocab-meaning">Extra money you pay when you borrow</div>
+                    <div class="vocab-example">"The interest on my loan is 5%."</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-word">Balance</div>
+                    <div class="vocab-meaning">The amount of money you owe</div>
+                    <div class="vocab-example">"My credit card balance is $500."</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-word">Due Date</div>
+                    <div class="vocab-meaning">The day you must pay</div>
+                    <div class="vocab-example">"The due date is the 15th."</div>
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-word">Annual</div>
+                    <div class="vocab-meaning">Every year</div>
+                    <div class="vocab-example">"I pay annual taxes in April."</div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showActivity(4)">← Back</button>
+                <button class="btn btn-gold btn-full" onclick="showResults()">See My Results 🎯</button>
+            </div>
+        </section>
+
+        <!-- Results -->
+        <section class="activity" id="results">
+            <div class="results">
+                <div class="results-icon" id="results-icon">🏆</div>
+                <div class="results-score" id="final-score">0%</div>
+                <p class="results-label">Your Score</p>
+                <div class="results-message" id="results-message">
+                    Great job preparing for the workshop!
+                </div>
+
+                <div class="results-cta">
+                    <h3>🎉 You're Ready!</h3>
+                    <p>See you at today's workshop!</p>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary btn-full" onclick="resetAll()">🔄 Try Again</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <div class="footer-logo-icon">🐚</div>
+            <span class="footer-logo-text">SQA Education</span>
+        </div>
+        <p>Empowering immigrant communities through education</p>
+        <p style="margin-top: 0.25rem;">© 2026 SQA Education x Four Leaf Financial</p>
+    </footer>
+
+    <script>
+        // Track scores
+        let scores = {
+            activity1: 0,
+            activity2: 0,
+            activity3: 0,
+            activity4: 0
+        };
+
+        let completedActivities = new Set();
+        const totalQuestions = 14; // 4+4+5+1
+
+        // Show specific activity
+        function showActivity(num) {
+            document.querySelectorAll('.activity').forEach(a => a.classList.remove('active'));
+            document.getElementById(`activity-${num}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const percentage = (completedActivities.size / 5) * 100;
+            document.getElementById('progress-fill').style.width = `${percentage}%`;
+            document.getElementById('progress-text').textContent = `${completedActivities.size} of 5`;
+        }
+
+        // Show feedback
+        function showFeedback(id, correct, total) {
+            const feedback = document.getElementById(id);
+            feedback.classList.remove('success', 'error');
+            
+            if (correct === total) {
+                feedback.textContent = `🎉 Perfect! ${correct}/${total} correct!`;
+                feedback.classList.add('success');
+            } else if (correct > 0) {
+                feedback.textContent = `👍 Good try! ${correct}/${total} correct.`;
+                feedback.classList.add('success');
+            } else {
+                feedback.textContent = `📚 Keep learning! ${correct}/${total} correct.`;
+                feedback.classList.add('error');
+            }
+            feedback.classList.add('show');
+        }
+
+        // Activity 1: Matching
+        function checkActivity1() {
+            const cards = document.querySelectorAll('#activity-1 .match-card');
+            let correct = 0;
+
+            cards.forEach(card => {
+                const answer = card.dataset.answer;
+                const select = card.querySelector('.match-select');
+                const value = select.value;
+
+                card.classList.remove('correct', 'incorrect');
+
+                if (value === answer) {
+                    card.classList.add('correct');
+                    correct++;
+                } else if (value !== '') {
+                    card.classList.add('incorrect');
+                }
+            });
+
+            scores.activity1 = correct;
+            completedActivities.add(1);
+            updateProgress();
+            showFeedback('feedback-1', correct, 4);
+
+            setTimeout(() => showActivity(2), 1200);
+        }
+
+        // Activity 2: Fill in the blanks
+        function checkActivity2() {
+            const items = document.querySelectorAll('#activity-2 .fill-item');
+            let correct = 0;
+
+            items.forEach(item => {
+                const answer = item.dataset.answer.toLowerCase();
+                const input = item.querySelector('.blank-input');
+                const value = input.value.toLowerCase().trim();
+
+                item.classList.remove('correct', 'incorrect');
+
+                if (value === answer) {
+                    item.classList.add('correct');
+                    correct++;
+                } else if (value !== '') {
+                    item.classList.add('incorrect');
+                }
+            });
+
+            scores.activity2 = correct;
+            completedActivities.add(2);
+            updateProgress();
+            showFeedback('feedback-2', correct, 4);
+
+            setTimeout(() => showActivity(3), 1200);
+        }
+
+        // Activity 3: True/False
+        function selectTF(btn, isTrue) {
+            const buttons = btn.parentElement.querySelectorAll('.tf-btn');
+            buttons.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            btn.parentElement.dataset.selected = isTrue;
+        }
+
+        function checkActivity3() {
+            const items = document.querySelectorAll('#activity-3 .tf-item');
+            let correct = 0;
+
+            items.forEach(item => {
+                const answer = item.dataset.answer;
+                const buttons = item.querySelector('.tf-buttons');
+                const selected = buttons.dataset.selected;
+
+                const allBtns = item.querySelectorAll('.tf-btn');
+                allBtns.forEach(b => b.classList.remove('correct', 'incorrect'));
+
+                if (selected !== undefined) {
+                    const isCorrect = selected === answer;
+                    const selectedBtn = item.querySelector('.tf-btn.selected');
+                    
+                    if (isCorrect) {
+                        selectedBtn.classList.add('correct');
+                        correct++;
+                    } else {
+                        selectedBtn.classList.add('incorrect');
+                        // Show correct answer
+                        allBtns.forEach(b => {
+                            if ((answer === 'true' && b.textContent === 'TRUE') ||
+                                (answer === 'false' && b.textContent === 'FALSE')) {
+                                b.classList.add('correct');
+                            }
+                        });
+                    }
+                }
+            });
+
+            scores.activity3 = correct;
+            completedActivities.add(3);
+            updateProgress();
+            showFeedback('feedback-3', correct, 5);
+
+            setTimeout(() => showActivity(4), 1200);
+        }
+
+        // Activity 4: Quiz
+        function selectQuiz(btn, isCorrect) {
+            const buttons = btn.parentElement.querySelectorAll('.quiz-btn');
+            buttons.forEach(b => b.classList.remove('selected', 'correct', 'incorrect'));
+            btn.classList.add('selected');
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                scores.activity4 = 1;
+            } else {
+                btn.classList.add('incorrect');
+                scores.activity4 = 0;
+                // Show correct answer
+                buttons.forEach(b => {
+                    if (b.textContent === 'Good') {
+                        b.classList.add('correct');
+                    }
+                });
+            }
+        }
+
+        function completeActivity4() {
+            completedActivities.add(4);
+            updateProgress();
+            showActivity(5);
+        }
+
+        // Show results
+        function showResults() {
+            completedActivities.add(5);
+            updateProgress();
+
+            const total = scores.activity1 + scores.activity2 + scores.activity3 + scores.activity4;
+            const percentage = Math.round((total / totalQuestions) * 100);
+
+            document.getElementById('final-score').textContent = `${percentage}%`;
+
+            let message = '';
+            let icon = '🏆';
+            
+            if (percentage >= 85) {
+                message = '🌟 Excellent! You\'re very well prepared for the workshop!';
+                icon = '🏆';
+            } else if (percentage >= 70) {
+                message = '✅ Great job! You learned many new words today!';
+                icon = '🎉';
+            } else if (percentage >= 50) {
+                message = '👍 Good effort! The workshop will help you learn more!';
+                icon = '💪';
+            } else {
+                message = '📚 Keep practicing! You\'ll learn a lot in the workshop!';
+                icon = '📖';
+            }
+
+            document.getElementById('results-message').textContent = message;
+            document.getElementById('results-icon').textContent = icon;
+
+            document.querySelectorAll('.activity').forEach(a => a.classList.remove('active'));
+            document.getElementById('results').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Reset all
+        function resetAll() {
+            scores = { activity1: 0, activity2: 0, activity3: 0, activity4: 0 };
+            completedActivities.clear();
+
+            // Reset all inputs and selections
+            document.querySelectorAll('.match-card').forEach(c => {
+                c.classList.remove('correct', 'incorrect');
+                c.querySelector('.match-select').value = '';
+            });
+
+            document.querySelectorAll('.fill-item').forEach(i => {
+                i.classList.remove('correct', 'incorrect');
+                i.querySelector('.blank-input').value = '';
+            });
+
+            document.querySelectorAll('.tf-btn, .quiz-btn').forEach(b => {
+                b.classList.remove('selected', 'correct', 'incorrect');
+            });
+
+            document.querySelectorAll('.tf-buttons').forEach(b => {
+                delete b.dataset.selected;
+            });
+
+            document.querySelectorAll('.feedback').forEach(f => {
+                f.classList.remove('show');
+            });
+
+            updateProgress();
+            showActivity(1);
+        }
+    </script>
+</body>
+</html>
